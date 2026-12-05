@@ -7,11 +7,28 @@ export const clsx = twMerge
 export const clss = twJoin
 
 export function getSummary(content: string) {
-	if (content.includes('<!--more-->')) return content.split('<!--more-->')[0]
+	// Excerpts in the post lists are text-only: strip images (and any
+	// paragraph left empty by removing them) so no article image shows up.
+	const stripImages = (html: string) => {
+		const dom = new jsdom.JSDOM(html)
+		const doc = dom.window.document
+		doc.querySelectorAll('img, figure, picture').forEach((el) => el.remove())
+		doc.querySelectorAll('p').forEach((p) => {
+			if (!p.textContent?.trim()) p.remove()
+		})
+		return doc.body.innerHTML
+	}
+
+	if (content.includes('<!--more-->')) return stripImages(content.split('<!--more-->')[0])
 
 	const dom = new jsdom.JSDOM(content)
 
-	return dom.window.document.body.querySelector('p')?.innerHTML
+	for (const p of dom.window.document.body.querySelectorAll('p')) {
+		p.querySelectorAll('img, figure, picture').forEach((el) => el.remove())
+		if (p.textContent?.trim()) return p.innerHTML
+	}
+
+	return undefined
 }
 
 export function dateFormat(date: string | Date) {
