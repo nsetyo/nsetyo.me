@@ -1,6 +1,6 @@
 ---
 title: Installing Nextcloud Server
-image: ./images/nextcloud.png
+image: ./hero-nextcloud.webp
 date: 2017-03-04T14:53:19+07:00
 tags:
     - GNU/Linux
