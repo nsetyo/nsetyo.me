@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
 
 @config "../../../tailwind.config.ts";
 @plugin "@tailwindcss/typography";
@@ -13,6 +15,10 @@
   --color-dusty-400: #8aa0b0;
   --color-dusty-500: #5b7285;
   --color-dusty-600: #4a5f70;
+
+  /* Serif for article body text — Newsreader, self-hosted via
+     @fontsource-variable, optical sizing on. Headings and UI stay sans. */
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5rem;

@@ -70,6 +70,7 @@ export default {
 
 					// Base
 					'color': 'var(--tw-prose-body)',
+					'fontFamily': theme('fontFamily.serif'),
 					'lineHeight': theme('lineHeight.7'),
 					'> *': {
 						marginTop: theme('spacing.10'),
@@ -83,6 +84,7 @@ export default {
 					// Headings
 					'h2, h3': {
 						color: 'var(--tw-prose-headings)',
+						fontFamily: 'var(--font-sans)',
 						fontWeight: theme('fontWeight.semibold'),
 					},
 					'h2': {
