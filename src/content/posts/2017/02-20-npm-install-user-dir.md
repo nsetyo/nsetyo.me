@@ -28,7 +28,7 @@ Atau bisa juga dengan membuat file `/home/user/.npmrc`, lalu isi
 prefix = /path/to/writable/directory
 ```
 
-### Memindahkan cache directory npm
+## Memindahkan cache directory npm
 
 Untuk memindahkan _cache directory_ milik npm caranya tidak jauh berbeda seperti
 cara memindahkan prefix, cukup dengan menjalankan perintah
@@ -43,7 +43,7 @@ Atau dengan menambahkan baris berikut pada `/home/user/.npmrc`
 cache = /path/to/directory
 ```
 
-### Menambahkan direktori npm pada $PATH
+## Menambahkan direktori npm pada $PATH
 
 Tambahkan baris berikut pada `.bashrc` atau `.zshrc`:
 

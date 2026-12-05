@@ -10,7 +10,7 @@ only admin. 2FA kept failing because the server's date and time were incorrect
 wasn’t working, so the first thing I did was clear the 2FA configuration. Here's
 how I did it:
 
-### Access the ruby console
+## Access the ruby console
 
 Because I use Docker to deploy GitLab, I accessed the console using Docker
 Compose:
@@ -19,13 +19,13 @@ Compose:
 docker compose exec gitlab gitlab-rails console
 ```
 
-### Find my user
+## Find my user
 
 ```ruby
 user = User.find_by_username('nsetyo');
 ```
 
-### Destroy the 2FA service
+## Destroy the 2FA service
 
 To destroy the service I use
 `TwoFactor::DestroyService.new(admin, user: user_to_disable_2fa)` command. Since

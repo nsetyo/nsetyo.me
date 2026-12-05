@@ -17,7 +17,7 @@ script_ yang menggunakan `useradd` sebagai _back-end_[^1]. Perintah dasar
 
 <!--more-->
 
-### Menambahkan pengguna baru
+## Menambahkan pengguna baru
 
 Untuk menambahkan pengguna baru, jalankan perintah
 
@@ -58,7 +58,7 @@ tersebut dari kiri ke kanan adalah:
 6. User directory
 7. Shell
 
-### Menambahkan pengguna baru dengan user directory berbeda
+## Menambahkan pengguna baru dengan user directory berbeda
 
 Pada pengaturan _default_, _user directory_ untuk pengguna berada pada
 `/home/namauser`. Untuk membuat pengguna baru dengan _user directory_ yang
@@ -82,7 +82,7 @@ Atau
 # useradd --create-home usernamebaru
 ```
 
-### Menambahkan pengguna baru pada beberapa group
+## Menambahkan pengguna baru pada beberapa group
 
 Untuk menempatkan pengguna baru pada beberapa group dapat menggunakan padameter
 `-G`, atau `--groups`
@@ -109,7 +109,7 @@ Untuk menambahkan pengguna yang sudah ada ke dalam group
 # usermod -a -G wheel usernamelama
 ```
 
-### Menghapus pengguna dari Group
+## Menghapus pengguna dari Group
 
 Untuk menghapus pengguna dari sebuah group, lakukan dengan menggunakan perintah
 `deluser <username> <groupname>`. Contoh perintah untuk menghapus usernamebaru
@@ -125,7 +125,7 @@ Atau
 # gpasswd -d usernamebaru operator
 ```
 
-### Menghapus pengguna
+## Menghapus pengguna
 
 Untuk menghapus pengguna, gunakan perintah
 

@@ -86,13 +86,13 @@ export default {
 						fontWeight: theme('fontWeight.semibold'),
 					},
 					'h2': {
-						fontSize: theme('fontSize.xl')[0],
+						fontSize: theme('fontSize.2xl')[0],
 						lineHeight: theme('lineHeight.7'),
 						marginTop: theme('spacing.20'),
 						marginBottom: theme('spacing.4'),
 					},
 					'h3': {
-						fontSize: theme('fontSize.base')[0],
+						fontSize: theme('fontSize.xl')[0],
 						lineHeight: theme('lineHeight.7'),
 						marginTop: theme('spacing.16'),
 						marginBottom: theme('spacing.4'),
