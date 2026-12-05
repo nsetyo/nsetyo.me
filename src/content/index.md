@@ -1,9 +1,10 @@
 ---
 title: Software developer, code breaker, and lifelong learner.
 description: >
-    Hi, I’m Setyo, a software developer based in Indonesia.
+    Hi, I’m Setyo, a software developer based in Jakarta, Indonesia.
     I’ve been creating and breaking code since 2010.
-    For now, I mostly focus in full-stack web development.
+    These days I mostly build full-stack web applications, including systems
+    that help investigate financial crime.
 author:
     name: Setyo Nugroho
     picture: ../assets/images/author.jpg
@@ -106,10 +107,13 @@ sat in front of a computer screen. I was hooked.
 Though I taught myself programming on my own, it wasn’t until college that I had
 my first formal programming class. I learned languages like C, PHP, and Java,
 and even studied assembly in my electronics class. I also took a cryptography
-class and learned more about cybersecurity.
+class, which pulled me deeper into cybersecurity, and eventually into building
+systems that track suspicious financial activity.
 
 Even with everything I learned in school, I quickly realized how much there was
-still to explore. Technology moves so fast—new tools and languages are always
+still to explore. Technology moves so fast. New tools and languages are always
 popping up. I love that about it. Lately, I’ve been getting into Rust because
 it’s fast and pretty cool. There’s always something new to try, and that’s what
-keeps me excited about this.
+keeps me excited about this. When I’m not coding, I ride electric unicycles
+with the EvRyde community. I also write notes to myself here so I don’t forget
+what I’ve learned.
