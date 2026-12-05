@@ -8,7 +8,7 @@ import { Card } from '@/components/Card'
 import EntryContent from '@/components/EntryContent.astro'
 import EntrySummary from '@/components/EntrySummary.astro'
 import SimpleLayout from '@/layouts/SimpleLayout.astro'
-import { dateFormat } from '@/utilities'
+import { dateFormat, readingTimeLabel } from '@/utilities'
 
 type Props = {
 	page: CollectionEntry<CollectionKey>
@@ -64,6 +64,7 @@ const { next, prev } = pagination?.url ?? {}
 										decorate
 									>
 										{dateFormat(e.data.date)}
+										{readingTimeLabel(e.body) && ` · ${readingTimeLabel(e.body)}`}
 									</Card.Eyebrow>
 								)
 							}
@@ -83,6 +84,7 @@ const { next, prev } = pagination?.url ?? {}
 									dateTime={e.data.date.toISOString()}
 								>
 									{dateFormat(e.data.date)}
+									{readingTimeLabel(e.body) && ` · ${readingTimeLabel(e.body)}`}
 								</Card.Eyebrow>
 							)
 						}

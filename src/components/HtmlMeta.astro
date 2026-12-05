@@ -11,6 +11,11 @@ type Props = { page: Entry }
 const context = Astro.props.page
 
 const description = context.data.description ?? context.body?.split('.').slice(0, 2).join('.') ?? ''
+
+const ogImage = new URL(
+	context.collection === 'posts' ? `/og/${context.id}.png` : '/og/default.png',
+	Astro.site,
+).toString()
 ---
 
 <>
@@ -22,6 +27,31 @@ const description = context.data.description ?? context.body?.split('.').slice(0
 	<meta
 		name="description"
 		content={`${description.trim()}...`}
+	>
+
+	<meta
+		property="og:title"
+		content={context.data.title}
+	>
+	<meta
+		property="og:image"
+		content={ogImage}
+	>
+	<meta
+		property="og:image:width"
+		content="1200"
+	>
+	<meta
+		property="og:image:height"
+		content="630"
+	>
+	<meta
+		name="twitter:card"
+		content="summary_large_image"
+	>
+	<meta
+		name="twitter:image"
+		content={ogImage}
 	>
 
 	<meta

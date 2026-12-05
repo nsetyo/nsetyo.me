@@ -5,7 +5,7 @@ import Button from '@/components/Button.astro'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import * as Icons from '@/components/Icons'
-import { clss, dateFormat, getConfig } from '@/utilities'
+import { clss, dateFormat, getConfig, readingTimeLabel } from '@/utilities'
 
 import EntryContent from '@/components/EntryContent.astro'
 import EntrySummary from '@/components/EntrySummary.astro'
@@ -184,6 +184,7 @@ const { title, description, author, page } = await getConfig()
 										decorate
 									>
 										{dateFormat(post.data.date)}
+								{readingTimeLabel(post.body) && ` · ${readingTimeLabel(post.body)}`}
 									</Card.Eyebrow>
 								)
 							}

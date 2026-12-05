@@ -31,6 +31,23 @@ export function getSummary(content: string) {
 	return undefined
 }
 
+export function readingTimeMinutes(content: string) {
+	const text = content
+		.replace(/```[\s\S]*?```/g, ' ') // fenced code blocks
+		.replace(/`[^`]*`/g, ' ') // inline code
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links -> link text
+		.replace(/<[^>]*>/g, ' ') // html tags
+		.replace(/[#>*_\-~]/g, ' ') // markdown markers
+	const words = text.split(/\s+/).filter(Boolean).length
+	return Math.max(1, Math.ceil(words / 200))
+}
+
+export function readingTimeLabel(content: string | undefined) {
+	if (!content) return ''
+	return `${readingTimeMinutes(content)} menit baca`
+}
+
 export function dateFormat(date: string | Date) {
 	const options: Intl.DateTimeFormatOptions = {
 		year: 'numeric',
