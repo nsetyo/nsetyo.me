@@ -116,6 +116,9 @@ popping up. I love that about it. Lately, I’ve been getting into Rust because
 it’s fast and pretty cool. There’s always something new to try, and that’s what
 keeps me excited about this.
 
-When I’m not coding, I ride electric unicycles
-with the EvRyde community. I also write notes to myself here so I don’t forget
-what I’ve learned.
+Lately, what I enjoy most is riding electric unicycles and hanging around
+with the EvRyde community. I ride mine because it’s how I get around, to the
+train station every morning on my way to work and pretty much everywhere else
+I need to go.
+
+I also write notes to myself here so I don’t forget what I’ve learned.
