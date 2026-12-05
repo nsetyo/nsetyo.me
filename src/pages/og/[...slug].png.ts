@@ -1,16 +1,34 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 
 import { getCollection } from 'astro:content'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
+import sharp from 'sharp'
 
 // Self-hosted Newsreader (variable, latin subset) — the same serif the
 // article body uses. One file covers weights 200-800.
 const newsreader = readFileSync(
 	join(process.cwd(), 'node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2'),
 )
+
+// Resolve a post's hero image from its frontmatter `image:` line.
+// Returns the absolute source path, or null when the post has no hero.
+function heroFileFor(slug: string): string | null {
+	const base = join(process.cwd(), 'src/content/posts')
+	const indexPath = join(base, slug, 'index.md')
+	const singlePath = join(base, `${slug}.md`)
+	const mdFile = existsSync(indexPath) ? indexPath : existsSync(singlePath) ? singlePath : null
+	if (!mdFile) return null
+
+	const frontmatter = readFileSync(mdFile, 'utf8').split('---')[1] ?? ''
+	const match = frontmatter.match(/^image:\s*(\S+)\s*$/m)
+	if (!match || !match[1].startsWith('./')) return null
+
+	const resolved = join(dirname(mdFile), match[1])
+	return existsSync(resolved) ? resolved : null
+}
 
 export const getStaticPaths: GetStaticPaths = async () => {
 	const posts = await getCollection('posts')
@@ -38,11 +56,25 @@ type Props = {
 	date: string | null
 }
 
-export const GET: APIRoute<Props> = async ({ props }) => {
+export const GET: APIRoute<Props> = async ({ params, props }) => {
 	const { title, date } = props
 
 	// Shorter titles get a bigger size so the card stays balanced.
 	const fontSize = title.length > 60 ? 48 : title.length > 40 ? 56 : 64
+
+	// The post's hero, if it has one, as a faint full-bleed watermark
+	// behind the text. Converted to PNG first: resvg cannot decode webp
+	// data URIs. Any failure falls back to the plain text-only card.
+	let heroBackground: string | null = null
+	try {
+		const heroFile = params.slug ? heroFileFor(params.slug) : null
+		if (heroFile) {
+			const png = await sharp(heroFile).resize(1200).png().toBuffer()
+			heroBackground = `data:image/png;base64,${png.toString('base64')}`
+		}
+	} catch {
+		heroBackground = null
+	}
 
 	const svg = await satori(
 		{
@@ -59,6 +91,24 @@ export const GET: APIRoute<Props> = async ({ props }) => {
 					position: 'relative',
 				},
 				children: [
+					heroBackground
+						? {
+								type: 'div',
+								props: {
+									style: {
+										position: 'absolute',
+										top: 0,
+										left: 0,
+										right: 0,
+										bottom: 0,
+										backgroundImage: `url(${heroBackground})`,
+										backgroundSize: 'cover',
+										backgroundPosition: 'center',
+										opacity: 0.15,
+									},
+								},
+							}
+						: null,
 					{
 						type: 'div',
 						props: {
