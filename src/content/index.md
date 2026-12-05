@@ -114,6 +114,8 @@ Even with everything I learned in school, I quickly realized how much there was
 still to explore. Technology moves so fast. New tools and languages are always
 popping up. I love that about it. Lately, I’ve been getting into Rust because
 it’s fast and pretty cool. There’s always something new to try, and that’s what
-keeps me excited about this. When I’m not coding, I ride electric unicycles
+keeps me excited about this.
+
+When I’m not coding, I ride electric unicycles
 with the EvRyde community. I also write notes to myself here so I don’t forget
 what I’ve learned.
