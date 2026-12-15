@@ -5,6 +5,8 @@ description: >
     I’ve been creating and breaking code since 2010.
     These days I mostly build full-stack web applications, including systems
     that help investigate financial crime.
+    Occasionally, I am a mobile photographer, shooting whatever catches
+    my eye with the phone in my pocket.
 author:
     name: Setyo Nugroho
     picture: ../assets/images/author.jpg
@@ -120,5 +122,9 @@ Lately, what I enjoy most is riding electric unicycles and hanging around
 with the EvRyde community. I ride mine because it’s how I get around, to the
 train station every morning on my way to work and pretty much everywhere else
 I need to go.
+
+I am also an occasional mobile photographer. I like shooting with the
+phone in my pocket, whatever catches my eye along the way. A gallery page
+for those photos is coming here someday.
 
 I also write notes to myself here so I don’t forget what I’ve learned.
