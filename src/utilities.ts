@@ -45,7 +45,7 @@ export function readingTimeMinutes(content: string) {
 
 export function readingTimeLabel(content: string | undefined) {
 	if (!content) return ''
-	return `${readingTimeMinutes(content)} menit baca`
+	return `${readingTimeMinutes(content)} min read`
 }
 
 export function dateFormat(date: string | Date) {
