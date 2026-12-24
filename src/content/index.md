@@ -124,7 +124,7 @@ train station every morning on my way to work and pretty much everywhere else
 I need to go.
 
 I am also an occasional mobile photographer. I like shooting with the
-phone in my pocket, whatever catches my eye along the way. A gallery page
-for those photos is coming here someday.
+phone in my pocket, whatever catches my eye along the way. Some of those
+photos live in the [gallery](/gallery).
 
 I also write notes to myself here so I don’t forget what I’ve learned.

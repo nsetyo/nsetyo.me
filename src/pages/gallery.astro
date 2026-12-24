@@ -1,0 +1,199 @@
+---
+import type { ImageMetadata } from 'astro'
+
+import { getImage, Image } from 'astro:assets'
+import { getEntry } from 'astro:content'
+import { Container } from '@/components/Container'
+import gallery from '@/data/gallery.json'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { dateFormat } from '@/utilities'
+
+const page = await getEntry('pages', 'gallery')
+
+if (!page) throw new Error("Couldn't find gallery page")
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/gallery/*.webp',
+	{ eager: true },
+)
+
+const photos = await Promise.all(
+	gallery.map(async (photo) => {
+		const src = images[`/src/assets/gallery/${photo.file}`]?.default
+
+		if (!src) throw new Error(`Missing gallery image ${photo.file}`)
+
+		const full = await getImage({ src, width: 1200, format: 'webp' })
+		const date = dateFormat(photo.date)
+		const alt = photo.caption
+			? photo.caption.split('\n')[0]
+			: `Photo by Setyo, ${date}`
+
+		return { ...photo, src, full: full.src, date, alt }
+	}),
+)
+---
+
+<BaseLayout page={page}>
+	<Container className="mt-16 sm:mt-32">
+		<header class="max-w-2xl">
+			<h1
+				class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100"
+			>
+				{page.data.title}
+			</h1>
+			<p
+				class="mt-6 font-serif text-xl leading-8 text-zinc-600 dark:text-zinc-400"
+			>
+				{page.data.description}
+			</p>
+		</header>
+
+		<div class="mt-16 columns-1 gap-6 sm:mt-20 sm:columns-2 lg:columns-3">
+			{
+				photos.map((photo, index) => (
+					<figure class="mb-8 break-inside-avoid">
+						<button
+							type="button"
+							class="group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-dusty-50 ring-1 ring-zinc-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dusty-500 dark:bg-zinc-800 dark:ring-white/10"
+							data-lightbox-open={index}
+							aria-label={`Open photo: ${photo.alt}`}
+						>
+							<Image
+								src={photo.src}
+								alt={photo.alt}
+								width={720}
+								format="webp"
+								loading="lazy"
+								class="w-full transition duration-300 group-hover:scale-[1.02]"
+							/>
+						</button>
+						<figcaption class="px-1 pt-3">
+							{photo.caption && (
+								<p class="font-serif text-base leading-6 whitespace-pre-line text-zinc-700 dark:text-zinc-300">
+									{photo.caption}
+								</p>
+							)}
+							<p class="mt-1 text-sm text-dusty-500 dark:text-dusty-400">
+								{photo.date}
+								{photo.location && <span> · {photo.location}</span>}
+							</p>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</Container>
+
+	<dialog
+		id="gallery-lightbox"
+		class="m-auto max-h-[92dvh] w-[min(94vw,64rem)] rounded-2xl bg-white p-4 shadow-2xl backdrop:bg-zinc-950/80 sm:p-6 dark:bg-zinc-900"
+		aria-label="Photo viewer"
+	>
+		<div class="flex items-start justify-between gap-4">
+			<div class="min-w-0">
+				<p
+					id="lightbox-caption"
+					class="font-serif text-lg leading-7 whitespace-pre-line text-zinc-800 dark:text-zinc-100"
+				>
+				</p>
+				<p id="lightbox-meta" class="mt-1 text-sm text-dusty-500"></p>
+			</div>
+			<button
+				type="button"
+				id="lightbox-close"
+				class="flex-none rounded-full px-3 py-1 text-sm font-medium text-zinc-600 ring-1 ring-zinc-900/10 transition hover:text-dusty-500 dark:text-zinc-300 dark:ring-white/15"
+			>
+				Close
+			</button>
+		</div>
+		<img
+			id="lightbox-image"
+			class="mx-auto mt-4 max-h-[68dvh] w-auto rounded-xl object-contain"
+			alt=""
+		/>
+		<div class="mt-4 flex items-center justify-between gap-4">
+			<button
+				type="button"
+				id="lightbox-prev"
+				class="rounded-full px-3 py-1 text-sm font-medium text-zinc-600 ring-1 ring-zinc-900/10 transition hover:text-dusty-500 dark:text-zinc-300 dark:ring-white/15"
+			>
+				← Previous
+			</button>
+			<a
+				id="lightbox-instagram"
+				class="text-sm font-medium text-dusty-500 transition hover:text-dusty-600 dark:text-dusty-400"
+				href="#"
+				target="_blank"
+				rel="noreferrer"
+			>
+				View on Instagram
+			</a>
+			<button
+				type="button"
+				id="lightbox-next"
+				class="rounded-full px-3 py-1 text-sm font-medium text-zinc-600 ring-1 ring-zinc-900/10 transition hover:text-dusty-500 dark:text-zinc-300 dark:ring-white/15"
+			>
+				Next →
+			</button>
+		</div>
+	</dialog>
+
+	<script
+		define:vars={{
+			photos: photos.map((photo) => ({
+				src: photo.full,
+				alt: photo.alt,
+				caption: photo.caption,
+				meta: photo.location
+					? `${photo.date} · ${photo.location}`
+					: photo.date,
+				instagram: photo.instagram,
+			})),
+		}}
+	>
+		const dialog = document.getElementById('gallery-lightbox')
+		const image = document.getElementById('lightbox-image')
+		const caption = document.getElementById('lightbox-caption')
+		const meta = document.getElementById('lightbox-meta')
+		const instagram = document.getElementById('lightbox-instagram')
+		let current = 0
+
+		function show(index) {
+			current = (index + photos.length) % photos.length
+			const photo = photos[current]
+			image.src = photo.src
+			image.alt = photo.alt
+			caption.textContent = photo.caption
+			caption.hidden = !photo.caption
+			meta.textContent = photo.meta
+			instagram.href = photo.instagram
+		}
+
+		document.querySelectorAll('[data-lightbox-open]').forEach((button) => {
+			button.addEventListener('click', () => {
+				show(Number(button.dataset.lightboxOpen))
+				dialog.showModal()
+			})
+		})
+
+		document
+			.getElementById('lightbox-close')
+			.addEventListener('click', () => dialog.close())
+		document
+			.getElementById('lightbox-prev')
+			.addEventListener('click', () => show(current - 1))
+		document
+			.getElementById('lightbox-next')
+			.addEventListener('click', () => show(current + 1))
+
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close()
+		})
+
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowLeft') show(current - 1)
+			if (event.key === 'ArrowRight') show(current + 1)
+		})
+	</script>
+</BaseLayout>

@@ -46,7 +46,7 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
 	return [
 		...pages
-			.filter((page) => !sections.includes(page.id))
+			.filter((page) => !sections.includes(page.id) && page.id !== 'gallery')
 			.map((entry) => {
 				const { collection, id } = entry
 
