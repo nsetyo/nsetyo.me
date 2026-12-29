@@ -94,11 +94,6 @@ author:
 
     awards:
         -
-            title: Artificial Intelligence Bootcamp
-            issuer: PT Epsindo Prima Solusi with PPATK
-            since: 2026-08-28
-            location: Jakarta
-        -
             title: First Place
             issuer: F5 Indonesia API Hackathon
             since: 2023-08-31
@@ -108,10 +103,27 @@ author:
             issuer: Bank Negara Malaysia Online AMLHackathon
             since: 2023-07-07
         -
+            title: Winner, Disrupting Money Launderers and Spirit of the Codeathon
+            issuer: ASEAN-Australia Codeathon 2018
+            since: 2018-03-15
+            location: Sydney
+        -
+            title: Runner Up at Category Where is The Money
+            issuer: 3rd CTF Summit CodeAthon
+            since: 2017-11-09
+            location: Kuala Lumpur
+    certifications:
+        -
             title: Certified Ethical Hacker (CEH)
             issuer: EC-Council
             since: 2022-06-07
             until: 2025-06-07
+    trainings:
+        -
+            title: Artificial Intelligence Bootcamp
+            issuer: PT Epsindo Prima Solusi with PPATK
+            since: 2026-08-28
+            location: Jakarta
         -
             title: Web Application Penetration Testing
             issuer: BSSN
@@ -125,17 +137,6 @@ author:
             issuer: Institut Teknologi Bandung
             since: 2019-11-27
             location: Bandung
-        -
-            title: Winner, Disrupting Money Launderers and Spirit of the Codeathon
-            issuer: ASEAN-Australia Codeathon 2018
-            since: 2018-03-15
-            location: Sydney
-        -
-            title: Runner Up at Category Where is The Money
-            issuer: 3rd CTF Summit CodeAthon
-            since: 2017-11-09
-            location: Kuala Lumpur
-
 
 
 slug: about

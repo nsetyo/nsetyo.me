@@ -1,0 +1,52 @@
+---
+import { clss } from '@/utilities'
+
+type Entry = {
+	title: string
+	issuer: string
+	location?: string
+	since: Date
+	until?: Date
+	sinceStr: string
+	untilStr: string | null
+}
+
+type Props = { title: string; items: Entry[] }
+
+const { title, items } = Astro.props
+---
+{items.length > 0 && (
+	<section class="mt-8">
+		<h2 class="font-semibold text-xl border-b mb-2">{title}</h2>
+		<ol>
+			{items.map((a) => (
+				<li class="mb-1">
+					<dl class="flex gap-2">
+						<dt class="sr-only">Title</dt>
+						<dd class="font-semibold truncate">{a.title}</dd>
+						<dt class="sr-only">Issuer</dt>
+						<dd class="truncate">{a.issuer}</dd>
+						{a.location && (
+							<>
+								<dt class="sr-only">Location</dt>
+								<dd class="text-sm text-zinc-400 dark:text-zinc-500 flex items-center ml-auto whitespace-nowrap">
+									{a.location},
+								</dd>
+							</>
+						)}
+						<dt class="sr-only">Date</dt>
+						<dd class={clss('whitespace-nowrap', 'text-sm', 'text-zinc-400', 'dark:text-zinc-500', 'flex', 'items-center', a.location ? '' : 'ml-auto')}>
+							<time datetime={a.since.toISOString()}>{a.sinceStr}</time>
+							{a.untilStr && (
+								<>
+									<span aria-hidden="true" class="mx-1">—</span>
+									<time datetime={a.until?.toISOString()}>{a.untilStr}</time>
+								</>
+							)}
+						</dd>
+					</dl>
+				</li>
+			))}
+		</ol>
+	</section>
+)}

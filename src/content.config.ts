@@ -44,6 +44,8 @@ const schema = ({ image }: SchemaContext) => {
 		works: z.array(work).optional(),
 		educations: z.array(educations).optional(),
 		awards: z.array(awards).optional(),
+		certifications: z.array(awards).optional(),
+		trainings: z.array(awards).optional(),
 		skills: z.object({}).passthrough().optional(),
 	})
 

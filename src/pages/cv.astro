@@ -1,5 +1,6 @@
 ---
 import { Container } from '@/components/Container'
+import CvEntryList from '@/components/CvEntryList.astro'
 import * as Icons from '@/components/Icons'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { clss, getConfig } from '@/utilities'
@@ -37,14 +38,16 @@ const educations = (author.educations ?? []).map((e) => {
 	return { ...e, sinceStr, untilStr }
 })
 
-const awards = (author.awards ?? []).map((e) => {
-	const { since, until } = e
+const withDates = (items: typeof author.awards) =>
+	(items ?? []).map((e) => ({
+		...e,
+		sinceStr: timeFormat(e.since),
+		untilStr: e.until ? timeFormat(e.until) : null,
+	}))
 
-	const sinceStr = timeFormat(since)
-	const untilStr = until ? timeFormat(until) : null
-
-	return { ...e, sinceStr, untilStr }
-})
+const awards = withDates(author.awards)
+const certifications = withDates(author.certifications)
+const trainings = withDates(author.trainings)
 ---
 
 <BaseLayout
@@ -207,59 +210,9 @@ const awards = (author.awards ?? []).map((e) => {
 					}
 				</ol>
 			</section>
-			<section class="mt-8">
-				<h2 class="font-semibold text-xl border-b mb-2">
-					Awards, Honors, and Certification
-				</h2>
-				<ol>
-					{
-						awards.map((a) => (
-							<li class="mb-1">
-								<dl class="flex gap-2">
-									<dt class="sr-only">Title</dt>
-									<dd class="font-semibold truncate">
-										{a.title}
-									</dd>
-									<dt class="sr-only">Issuer</dt>
-									<dd class="truncate">
-										{a.issuer}
-									</dd>
-									{
-										a.location && (
-											<dt class="sr-only">Location</dt>
-											<dd class="text-sm text-zinc-400 dark:text-zinc-500 flex items-center ml-auto whitespace-nowrap">
-												{a.location},
-											</dd>
-										)
-									}
-									<dt class="sr-only">Date</dt>
-									<dd
-										class={clss(
-											'whitespace-nowrap',
-											'text-sm',
-											'text-zinc-400',
-											'dark:text-zinc-500',
-											'flex',
-											'items-center',
-											a.location ? '' : 'ml-auto',
-										)}
-									>
-										<time datetime={a.since.toISOString()}>
-											{a.sinceStr}
-										</time>
-										{a.untilStr && (
-											<>
-												<span aria-hidden="true" class="mx-1">—</span>
-												<time datetime={a.until?.toISOString()}>{a.untilStr}</time>
-											</>
-										)}
-									</dd>
-								</dl>
-							</li>
-						))
-					}
-				</ol>
-			</section>
+			<CvEntryList title="Awards and Honors" items={awards} />
+			<CvEntryList title="Certifications" items={certifications} />
+			<CvEntryList title="Training" items={trainings} />
 		</div>
 	</Container>
 </BaseLayout>
