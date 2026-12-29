@@ -19,23 +19,23 @@ const { title, items } = Astro.props
 		<ol>
 			{items.map((a) => (
 				<li class="mb-3">
-					<dl>
+					<dl class="md:grid md:grid-cols-[1fr_auto] md:gap-x-6">
 						<dt class="sr-only">Title</dt>
 						<dd class="font-semibold leading-snug">{a.title}</dd>
 						<dt class="sr-only">Issuer</dt>
 						<dd class="text-sm leading-snug">
 							{a.issuer}
-							<span class="text-zinc-400 dark:text-zinc-500">
-								{a.location && <> · {a.location}</>}
-								{' · '}
-								<time datetime={a.since.toISOString()}>{a.sinceStr}</time>
-								{a.untilStr && (
-									<>
-										<span aria-hidden="true" class="mx-1">—</span>
-										<time datetime={a.until?.toISOString()}>{a.untilStr}</time>
-									</>
-								)}
-							</span>
+							{a.location && <span class="text-zinc-400 dark:text-zinc-500"> · {a.location}</span>}
+						</dd>
+						<dt class="sr-only">Date</dt>
+						<dd class="text-sm text-zinc-400 dark:text-zinc-500 md:col-start-2 md:row-start-1 md:row-span-2 md:text-right md:whitespace-nowrap">
+							<time datetime={a.since.toISOString()}>{a.sinceStr}</time>
+							{a.untilStr && (
+								<>
+									<span aria-hidden="true" class="mx-1">—</span>
+									<time datetime={a.until?.toISOString()}>{a.untilStr}</time>
+								</>
+							)}
 						</dd>
 					</dl>
 				</li>

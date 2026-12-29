@@ -118,13 +118,13 @@ const trainings = withDates(author.trainings)
 					{
 						works?.map(w => (
 							<li class="mt-2">
-								<dl class="mb-2">
+								<dl class="mb-2 md:grid md:grid-cols-[1fr_auto] md:gap-x-6">
 								<dt class="sr-only">Role</dt>
 								<dd class="font-semibold">{w.title}</dd>
 								<dt class="sr-only">Company</dt>
 								<dd class="text-sm">{w.company}</dd>
 								<dt class="sr-only">Date</dt>
-								<dd class="text-sm text-zinc-400 dark:text-zinc-500" aria-label={`${w.since} until ${w.until}`}>
+								<dd class="text-sm text-zinc-400 dark:text-zinc-500 md:col-start-2 md:row-start-1 md:row-span-2 md:text-right md:whitespace-nowrap" aria-label={`${w.since} until ${w.until}`}>
 									<time datetime={w.since.toISOString()}>{w.sinceStr}</time>
 									<span aria-hidden="true" class="mx-1">—</span>
 									<time datetime={w.until && w.until.toISOString()}>{w.untilStr}</time>
@@ -144,7 +144,7 @@ const trainings = withDates(author.trainings)
 					{
 						educations?.map(e => (
 							<li class="mt-2">
-								<dl class="mb-2">
+								<dl class="mb-2 md:grid md:grid-cols-[1fr_auto] md:gap-x-6">
 								<dt class="sr-only">Degree</dt>
 								<dd class="font-semibold">{e.title}</dd>
 								<dt class="sr-only">University</dt>
@@ -152,7 +152,7 @@ const trainings = withDates(author.trainings)
 									{e.university}{e.location && <span class="text-zinc-400 dark:text-zinc-500"> · {e.location}</span>}
 								</dd>
 								<dt class="sr-only">Date</dt>
-								<dd class="text-sm text-zinc-400 dark:text-zinc-500" aria-label={`${e.sinceStr} until ${e.untilStr}`}>
+								<dd class="text-sm text-zinc-400 dark:text-zinc-500 md:col-start-2 md:row-start-1 md:row-span-2 md:text-right md:whitespace-nowrap" aria-label={`${e.sinceStr} until ${e.untilStr}`}>
 									<time datetime={e.since.toISOString()}>{e.sinceStr}</time>
 									<span aria-hidden="true" class="mx-1">—</span>
 									<time datetime={e.until && e.until.toISOString()}>{e.untilStr}</time>
