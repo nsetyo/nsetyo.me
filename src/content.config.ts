@@ -32,6 +32,7 @@ const schema = ({ image }: SchemaContext) => {
 		title: z.string(),
 		location: z.string().optional(),
 		since: z.coerce.date(),
+		until: z.coerce.date().optional(),
 		link: z.string().url().optional(),
 	})
 

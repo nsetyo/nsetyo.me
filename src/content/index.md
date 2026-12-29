@@ -108,6 +108,11 @@ author:
             issuer: Bank Negara Malaysia Online AMLHackathon
             since: 2023-07-07
         -
+            title: Certified Ethical Hacker (CEH)
+            issuer: EC-Council
+            since: 2022-06-07
+            until: 2025-06-07
+        -
             title: Web Application Penetration Testing
             issuer: BSSN
             since: 2021-11-18

@@ -38,11 +38,12 @@ const educations = (author.educations ?? []).map((e) => {
 })
 
 const awards = (author.awards ?? []).map((e) => {
-	const { since } = e
+	const { since, until } = e
 
 	const sinceStr = timeFormat(since)
+	const untilStr = until ? timeFormat(until) : null
 
-	return { ...e, sinceStr }
+	return { ...e, sinceStr, untilStr }
 })
 ---
 
@@ -246,6 +247,12 @@ const awards = (author.awards ?? []).map((e) => {
 										<time datetime={a.since.toISOString()}>
 											{a.sinceStr}
 										</time>
+										{a.untilStr && (
+											<>
+												<span aria-hidden="true" class="mx-1">—</span>
+												<time datetime={a.until?.toISOString()}>{a.untilStr}</time>
+											</>
+										)}
 									</dd>
 								</dl>
 							</li>
