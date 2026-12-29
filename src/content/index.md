@@ -1,10 +1,11 @@
 ---
 title: Software developer, code breaker, and lifelong learner.
 description: >
-    Hi, I’m Setyo, a software developer based in Jakarta, Indonesia.
+    Hi, I’m Setyo, a senior software engineer based in Jakarta, Indonesia.
     I’ve been creating and breaking code since 2010.
-    These days I mostly build full-stack web applications, including systems
-    that help investigate financial crime.
+    These days I build full-stack web applications with TypeScript, React
+    and TanStack, including systems that help investigate financial crime,
+    and I ship agent-first with coding agents and verification loops.
     Occasionally, I am a mobile photographer, shooting whatever catches
     my eye with the phone in my pocket.
 author:
@@ -21,7 +22,7 @@ author:
     works:
         -
             company: Pusat Pelaporan dan Analisis Transaksi Keuangan
-            title: Software Engineer
+            title: Senior Software Engineer
             logo: ../assets/images/work-ppatk.png
             since: 2016-10-01
             tasks:
@@ -40,6 +41,25 @@ author:
                     Developed and maintained internal web-based applications
                     to support data analysis and case tracking in financial
                     crime investigations.
+        -
+            company: EvRyde Indonesia
+            title: Builder / Maintainer, Community Platform
+            since: 2026-04-01
+            tasks:
+                - >
+                    Design, build, and operate the production platform for a
+                    personal electric vehicle community with 127 registered
+                    members: WhatsApp bot, member registry, ride ingestion,
+                    weekly leaderboard, marketplace, and web platform.
+                - >
+                    Built integrations with production hardening, including a
+                    HMAC-verified webhook, GPX deduplication, anomaly rules,
+                    and a transport-segment detector with a member dispute flow.
+                - >
+                    Ship agent-first: specification, coding agents,
+                    pull-request review, staging verification, then merge.
+                    Stack: React with TanStack, TypeScript/Node.js,
+                    Cloudflare, Neon Postgres, Turso, self-hosted Linux.
         -
             company: Lembaga Sandi Negara (now BSSN)
             title: Planning and Budgeting Staff
@@ -67,11 +87,17 @@ author:
             since: 2010-09-01
             until: 2014-09-01
     skills:
-        Programming Language: Javascript/Typescipt, HTML/CSS, PHP, Rust
-        Tools and Frameworks: Laravel, Vue, React, Git, GNU/Linux, Podman/Docker
-        Languages: English (proficient), Indonesia (native)
+        Programming Language: TypeScript/JavaScript, PHP, SQL, HTML/CSS, Rust (learning)
+        Tools and Frameworks: React, TanStack, Node.js, Laravel, Cloudflare, PostgreSQL, MariaDB, Git, GNU/Linux, Podman/Docker
+        AI-Native Practice: Claude Code, Codex, spec-first development, verification loops
+        Languages: English (professional working proficiency), Indonesia (native)
 
     awards:
+        -
+            title: Artificial Intelligence Bootcamp
+            issuer: PT Epsindo Prima Solusi with PPATK
+            since: 2026-08-28
+            location: Jakarta
         -
             title: First Place
             issuer: F5 Indonesia API Hackathon
@@ -82,11 +108,20 @@ author:
             issuer: Bank Negara Malaysia Online AMLHackathon
             since: 2023-07-07
         -
-            title: Certified Ethical Hacker
-            issuer: EC-Council
-            since: 2022-06-07
+            title: Web Application Penetration Testing
+            issuer: BSSN
+            since: 2021-11-18
         -
-            title: Winner at Category Disrupting Money Launderers
+            title: Secure Application Development
+            issuer: BSSN
+            since: 2020-12-15
+        -
+            title: Blockchain Application Development Fundamentals
+            issuer: Institut Teknologi Bandung
+            since: 2019-11-27
+            location: Bandung
+        -
+            title: Winner, Disrupting Money Launderers and Spirit of the Codeathon
             issuer: ASEAN-Australia Codeathon 2018
             since: 2018-03-15
             location: Sydney
@@ -119,7 +154,10 @@ it’s fast and pretty cool. There’s always something new to try, and that’s
 keeps me excited about this.
 
 Lately, what I enjoy most is riding electric unicycles and hanging around
-with the EvRyde community. I ride mine because it’s how I get around, to the
+with the EvRyde community, where I also build and operate our WhatsApp bot,
+leaderboard, and web platform. My development practice has become
+agent-first: I write the specification, orchestrate coding agents, review
+every pull request, and verify on staging before anything merges. I ride mine because it’s how I get around, to the
 train station every morning on my way to work and pretty much everywhere else
 I need to go.
 

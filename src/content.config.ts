@@ -13,7 +13,7 @@ const schema = ({ image }: SchemaContext) => {
 	const work = z.object({
 		title: z.string(),
 		company: z.string(),
-		logo: image(),
+		logo: image().optional(),
 		since: z.coerce.date(),
 		until: z.coerce.date().optional(),
 		tasks: z.string().array().optional(),
