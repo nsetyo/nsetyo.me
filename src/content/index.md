@@ -137,6 +137,14 @@ author:
             issuer: Institut Teknologi Bandung
             since: 2019-11-27
             location: Bandung
+        -
+            title: Oracle Database 12c R2 - Introduction to SQL
+            issuer: Oracle University
+            since: 2017-04-07
+        -
+            title: Oracle Database 12c - Program with PL/SQL
+            issuer: Oracle University
+            since: 2016-12-21
 
 
 slug: about
