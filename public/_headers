@@ -1,18 +1,24 @@
 /*
   X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /css/*
   cache-control: public
   cache-control: max-age=31536000
   cache-control: s-maxage=31536000
+
 /fonts/*
   cache-control: public
   cache-control: max-age=31536000
   cache-control: s-maxage=31536000
+
 /images/*
   cache-control: public
   cache-control: max-age=31536000
   cache-control: s-maxage=31536000
+
 /js/*
   cache-control: public
   cache-control: max-age=31536000
