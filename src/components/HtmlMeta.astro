@@ -3,6 +3,7 @@ import type { CollectionKey } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 
 import { SITE_TITLE } from 'astro:env/server'
+import { metaDescription } from '@/utilities'
 
 type Entry = CollectionEntry<CollectionKey>
 
@@ -10,7 +11,7 @@ type Props = { page: Entry }
 
 const context = Astro.props.page
 
-const description = context.data.description ?? context.body?.split('.').slice(0, 2).join('.') ?? ''
+const description = metaDescription(context.data.description, context.body)
 
 const ogImage = new URL(
 	context.collection === 'posts' ? `/og/${context.id}.png` : '/og/default.png',
@@ -26,7 +27,7 @@ const ogImage = new URL(
 	>
 	<meta
 		name="description"
-		content={`${description.trim()}...`}
+		content={description}
 	>
 
 	<meta
@@ -64,7 +65,7 @@ const ogImage = new URL(
 	>
 	<meta
 		property="og:description"
-		content={`${description.trim()}...`}
+		content={description}
 	>
 	<meta
 		property="og:type"

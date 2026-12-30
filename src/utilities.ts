@@ -31,6 +31,40 @@ export function getSummary(content: string) {
 	return undefined
 }
 
+function stripMarkdown(text: string) {
+	return text
+		.replace(/```[\s\S]*?```/g, ' ') // fenced code
+		.replace(/<!--[\s\S]*?-->/g, ' ') // html comments
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links -> link text
+		.replace(/<[^>]*>/g, ' ') // html tags
+		.replace(/^\s{0,3}#{1,6}\s+/gm, '') // headings
+		.replace(/^\s{0,3}[>*+-]\s+/gm, '') // blockquotes and list markers
+		.replace(/[*_`]/g, '') // emphasis and code marks
+		.replace(/\s+/g, ' ')
+		.trim()
+}
+
+// Meta descriptions read the frontmatter description when there is one and
+// otherwise fall back to the opening paragraph, so the tag never carries raw
+// markdown and never grows past what search engines and social cards show.
+export function metaDescription(description: string | undefined, body: string | undefined) {
+	const source = description?.trim() || body?.split(/\n{2,}/).find((block) => block.trim()) || ''
+
+	const plain = stripMarkdown(source)
+
+	if (!plain) return ''
+
+	const max = 155
+
+	if (plain.length <= max) return plain
+
+	const cut = plain.slice(0, max)
+	const lastSpace = cut.lastIndexOf(' ')
+
+	return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trim().replace(/[,;:.\-–—]+$/, '')}...`
+}
+
 export function readingTimeMinutes(content: string) {
 	const text = content
 		.replace(/```[\s\S]*?```/g, ' ') // fenced code blocks
