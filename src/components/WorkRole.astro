@@ -11,7 +11,7 @@ type Props = ArrayElement<NonNullable<Author['works']>>
 
 const { company, title, logo, since, until } = Astro.props
 
-const image = logo ? await getImage({ src: logo, format: 'png', width: 48 }) : null
+const image = logo ? await getImage({ src: logo, format: 'webp', width: 56 }) : null
 
 const currentDate = new Date()
 const sinceStr = `${since.getFullYear()}`

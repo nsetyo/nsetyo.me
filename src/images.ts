@@ -34,7 +34,7 @@ const service: LocalImageService = {
 	getHTMLAttributes(options, imageConfig) {
 		const { width, height } = parseSize(options)
 
-		const { src, format, quality, ...attributes } = options
+		const { src, format, quality, widths, ...attributes } = options
 
 		return {
 			...attributes,
