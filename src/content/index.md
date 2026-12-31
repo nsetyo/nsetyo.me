@@ -179,4 +179,4 @@ I am also an occasional mobile photographer. I like shooting with the
 phone in my pocket, whatever catches my eye along the way. Some of those
 photos live in the [gallery](/gallery).
 
-I also write notes to myself here so I don’t forget what I’ve learned.
+I write notes to myself here so I don’t forget what I’ve learned.
