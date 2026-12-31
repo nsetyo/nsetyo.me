@@ -100,7 +100,7 @@ Card.Eyebrow = function CardEyebrow<T extends React.ElementType = 'p'>({
 		<Component
 			className={clsx(
 				className,
-				'relative z-10 order-first mb-3 flex flex-col items-start text-lg text-zinc-500 dark:text-zinc-400',
+				'relative z-10 order-first mb-3 flex flex-col items-start text-base text-zinc-500 dark:text-zinc-400',
 				decorate && 'pl-3.5',
 			)}
 			{...props}
