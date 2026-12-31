@@ -1,5 +1,6 @@
-import { type SchemaContext, defineCollection, z } from 'astro:content'
+import { type SchemaContext, defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const schema = ({ image }: SchemaContext) => {
 	const contact = z.object({
@@ -33,7 +34,7 @@ const schema = ({ image }: SchemaContext) => {
 		location: z.string().optional(),
 		since: z.coerce.date(),
 		until: z.coerce.date().optional(),
-		link: z.string().url().optional(),
+		link: z.url().optional(),
 	})
 
 	const author = z.object({
@@ -46,7 +47,7 @@ const schema = ({ image }: SchemaContext) => {
 		awards: z.array(awards).optional(),
 		certifications: z.array(awards).optional(),
 		trainings: z.array(awards).optional(),
-		skills: z.object({}).passthrough().optional(),
+		skills: z.looseObject({}).optional(),
 	})
 
 	return z.object({
