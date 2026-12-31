@@ -183,9 +183,9 @@ const { title, description, author, page } = await getConfig()
 										dateTime={post.data.date.toISOString()}
 										decorate
 									>
-										<span>
-									{dateFormat(post.data.date)}
-									{readingTimeLabel(post.body) && ` · ${readingTimeLabel(post.body)}`}
+										<span class="flex w-full justify-between">
+									<span>{dateFormat(post.data.date)}</span>
+									{readingTimeLabel(post.body) && <span>{readingTimeLabel(post.body)}</span>}
 								</span>
 									</Card.Eyebrow>
 								)

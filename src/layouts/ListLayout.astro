@@ -63,9 +63,9 @@ const { next, prev } = pagination?.url ?? {}
 										dateTime={e.data.date.toISOString()}
 										decorate
 									>
-										<span>
-											{dateFormat(e.data.date)}
-											{readingTimeLabel(e.body) && ` · ${readingTimeLabel(e.body)}`}
+										<span class="flex w-full justify-between">
+											<span>{dateFormat(e.data.date)}</span>
+											{readingTimeLabel(e.body) && <span>{readingTimeLabel(e.body)}</span>}
 										</span>
 									</Card.Eyebrow>
 								)
