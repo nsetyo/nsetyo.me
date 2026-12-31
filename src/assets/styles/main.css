@@ -50,11 +50,14 @@
 
 /* Article and article-list text bumped on 31 Dec 2026: on Papa's
    1920x1080 laptop at scale 1 (~143 dpi) they felt small, while the
-   rest of the site was fine. List descriptions (prose) go 16px -> 18px,
+   rest of the site was fine. List descriptions (prose) go 16px -> 20px,
    article body (prose-xl) 20px -> 22px; headings inside articles are
    em-based, so they scale along proportionally. */
 .prose {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  /* 20px summary text; the config's fixed 1.75rem line-height would be
+     a 1.4 ratio here, so give it the same 1.6 as the page intros. */
+  line-height: 1.6;
 }
 
 .prose-xl {
