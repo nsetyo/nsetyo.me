@@ -1,6 +1,7 @@
 import { defineConfig, envField } from 'astro/config'
 import { loadEnv } from 'vite'
 
+import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -12,6 +13,9 @@ const { SITE_BASE_URL } = loadEnv(process.env.NODE_ENV ?? 'prod', process.cwd(),
 
 export default defineConfig({
 	site: SITE_BASE_URL,
+	// Astro 7 defaults to JSX whitespace stripping; keep the previous
+	// HTML-aware compression so rendered spacing does not change.
+	compressHTML: true,
 	env: {
 		schema: {
 			SITE_TITLE: envField.string({
@@ -35,22 +39,26 @@ export default defineConfig({
 	},
 	integrations: [mdx(), sitemap(), react()],
 	markdown: {
-		remarkPlugins: [
-			[
-				emoji,
-				{
-					accessible: true,
-				},
+		// Astro 7 renders Markdown with Sätteri by default; this site uses
+		// remark/rehype plugins, so stay on the unified pipeline.
+		processor: unified({
+			remarkPlugins: [
+				[
+					emoji,
+					{
+						accessible: true,
+					},
+				],
 			],
-		],
-		rehypePlugins: [
-			[
-				rehypeClassNames,
-				{
-					'section.footnotes': 'text-sm mt-24',
-				},
+			rehypePlugins: [
+				[
+					rehypeClassNames,
+					{
+						'section.footnotes': 'text-sm mt-24',
+					},
+				],
 			],
-		],
+		}),
 		shikiConfig: {
 			theme: 'material-theme',
 		},
