@@ -59,4 +59,7 @@
 
 .prose-xl {
   font-size: 1.375rem;
+  /* The typography config sets a fixed 1.75rem line-height, which at
+     22px is only a 1.27 ratio and feels cramped; 1.65 reads calmer. */
+  line-height: 1.65;
 }
