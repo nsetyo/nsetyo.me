@@ -38,7 +38,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			params: { slug: post.id },
 			props: {
 				title: post.data.title,
-				date: post.data.date ? post.data.date.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }) : null,
+				date: post.data.date ? post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null,
 			},
 		})),
 		{

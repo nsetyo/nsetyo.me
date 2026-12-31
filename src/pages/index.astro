@@ -184,7 +184,7 @@ const { title, description, author, page } = await getConfig()
 										decorate
 									>
 										{dateFormat(post.data.date)}
-								{readingTimeLabel(post.body) && ` · ${readingTimeLabel(post.body)}`}
+								{readingTimeLabel(post.body) && <span class="block">{readingTimeLabel(post.body)}</span>}
 									</Card.Eyebrow>
 								)
 							}

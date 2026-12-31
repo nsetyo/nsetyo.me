@@ -64,7 +64,7 @@ const { next, prev } = pagination?.url ?? {}
 										decorate
 									>
 										{dateFormat(e.data.date)}
-										{readingTimeLabel(e.body) && ` · ${readingTimeLabel(e.body)}`}
+										{readingTimeLabel(e.body) && <span class="block">{readingTimeLabel(e.body)}</span>}
 									</Card.Eyebrow>
 								)
 							}
@@ -84,7 +84,7 @@ const { next, prev } = pagination?.url ?? {}
 									dateTime={e.data.date.toISOString()}
 								>
 									{dateFormat(e.data.date)}
-									{readingTimeLabel(e.body) && ` · ${readingTimeLabel(e.body)}`}
+									{readingTimeLabel(e.body) && <span class="block">{readingTimeLabel(e.body)}</span>}
 								</Card.Eyebrow>
 							)
 						}
