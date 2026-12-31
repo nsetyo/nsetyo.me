@@ -43,7 +43,7 @@ Card.Title = function CardTitle<T extends ElementType = 'h2'>({
 	const Component = as ?? 'h2'
 
 	return (
-		<Component className="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+		<Component className="text-xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
 			{href ? <Card.Link href={href}>{children}</Card.Link> : children}
 		</Component>
 	)
@@ -76,7 +76,7 @@ Card.Cta = function CardCta({ children }: { children: React.ReactNode }) {
 	return (
 		<div
 			aria-hidden="true"
-			className="relative z-10 mt-4 flex items-center text-sm font-medium text-dusty-500"
+			className="relative z-10 mt-4 flex items-center text-base font-medium text-dusty-500"
 		>
 			{children}
 			<ChevronRightIcon className="ml-1 h-4 w-4 stroke-current" />
@@ -100,7 +100,7 @@ Card.Eyebrow = function CardEyebrow<T extends React.ElementType = 'p'>({
 		<Component
 			className={clsx(
 				className,
-				'relative z-10 order-first mb-3 flex items-center text-sm text-zinc-500 dark:text-zinc-400',
+				'relative z-10 order-first mb-3 flex items-center text-base text-zinc-500 dark:text-zinc-400',
 				decorate && 'pl-3.5',
 			)}
 			{...props}

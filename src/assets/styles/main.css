@@ -47,3 +47,16 @@
   --text-9xl: 8rem;
   --text-9xl--line-height: 1;
 }
+
+/* Article and article-list text bumped on 31 Dec 2026: on Papa's
+   1920x1080 laptop at scale 1 (~143 dpi) they felt small, while the
+   rest of the site was fine. List descriptions (prose) go 16px -> 18px,
+   article body (prose-xl) 20px -> 22px; headings inside articles are
+   em-based, so they scale along proportionally. */
+.prose {
+  font-size: 1.125rem;
+}
+
+.prose-xl {
+  font-size: 1.375rem;
+}
