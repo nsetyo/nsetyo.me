@@ -54,8 +54,8 @@
    article body (prose-xl) 20px -> 22px; headings inside articles are
    em-based, so they scale along proportionally. */
 .prose {
-  font-size: 1.25rem;
-  /* 20px summary text; the config's fixed 1.75rem line-height would be
+  font-size: 1.125rem;
+  /* 18px summary text; the config's fixed 1.75rem line-height would be
      a 1.4 ratio here, so give it the same 1.6 as the page intros. */
   line-height: 1.6;
 }
