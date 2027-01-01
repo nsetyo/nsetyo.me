@@ -101,13 +101,13 @@ Card.Eyebrow = function CardEyebrow<T extends React.ElementType = 'p'>({
 			className={clsx(
 				className,
 				'relative z-10 order-first mb-3 flex w-full flex-col items-start text-sm text-zinc-500 dark:text-zinc-400',
-				decorate && 'pl-3.5',
+				decorate && 'md:pl-3.5',
 			)}
 			{...props}
 		>
 			{decorate && (
 				<span
-					className="absolute inset-y-0 left-0 flex items-center"
+					className="absolute inset-y-0 left-0 hidden items-center md:flex"
 					aria-hidden="true"
 				>
 					<span className="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" />
